@@ -1,2 +1,857 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INÈS LUXEA DÉCO — Présentation</title><style>*{box-sizing:border-box}body{margin:0;background:#192c22;color:#faf8f3;font-family:Georgia,serif;display:grid;place-items:center;min-height:100dvh}main{width:min(100vw,440px);aspect-ratio:9/16;max-height:85dvh;position:relative;overflow:hidden;background:#263c30;border:1px solid #b88b49}.scene{position:absolute;inset:0;opacity:0;transition:opacity 1s;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:30px 22px 60px;overflow:hidden}.scene.active{opacity:1}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.active .photo{animation:zoom 7s linear both}@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.09)}}.scene:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 15%,#192c2266 48%,#192c22 95%);z-index:1}.copy{position:relative;z-index:2}.active .copy{animation:rise 1.5s both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}h1{font-size:clamp(25px,7vw,38px);font-weight:normal;margin:12px 0}p{line-height:1.5}small{letter-spacing:.2em;color:#dfc497}.logo{width:70%;max-width:220px;border-radius:50%;margin:0 auto 24px;display:block}.end{justify-content:center;background:#faf8f3;color:#263c30}.end:after{display:none}.end small{color:#91672f}button{background:#dfc497;color:#192c22;border:0;padding:12px 24px;border-radius:3px;font:inherit;cursor:pointer}nav{display:flex;gap:8px;padding:10px}#progress{position:absolute;bottom:0;left:0;height:3px;background:#dfc497;z-index:5;width:0}a{color:inherit}</style><main id="stage"><div class="scene end active"><div class="copy"><img class="logo" data-img="IL Logo.png" alt="Logo INÈS LUXEA DÉCO"><small>DÉCORATION ÉVÉNEMENTIELLE</small><h1>Chaque événement raconte une histoire.</h1></div></div><div class="scene"><img class="photo" data-img="hero.png" alt=""><div class="copy"><small>NOTRE UNIVERS</small><h1>Des instants inoubliables</h1></div></div><div class="scene"><img class="photo" data-img="anniversaire.png" alt=""><div class="copy"><small>CÉLÉBRATIONS</small><h1>Des moments précieux</h1></div></div><div class="scene"><img class="photo" data-img="bapteme.png" alt=""><div class="copy"><small>ÉLÉGANCE &amp; ÉMOTION</small><h1>Chaque détail compte.</h1></div></div><div class="scene"><img class="photo" data-img="fondatrice.png" alt=""><div class="copy"><small>LA FONDATRICE</small><h1>Sevie Inès MATONDO</h1><p>Créativité · Élégance · Passion</p></div></div><div class="scene end"><div class="copy"><img class="logo" data-img="IL Logo.png" alt="Logo"><small>INÈS LUXEA DÉCO</small><h1>Créons ensemble des moments d’exception.</h1><p><a href="https://inesluxeadeco.fr">inesluxeadeco.fr</a><br>+33 6 66 37 60 58</p></div></div><div id="progress"></div></main><nav><button id="play">▶ Lancer avec le son</button><button id="stop">Arrêter</button></nav><script>const base='https://raw.githubusercontent.com/Dei-Tech1/ines-luxea-deco/main/';document.querySelectorAll('[data-img]').forEach(i=>i.src=base+encodeURIComponent(i.dataset.img));const scenes=[...document.querySelectorAll('.scene')],lines=['Chaque événement raconte une histoire.','Chez Inès Luxea Déco, nous transformons vos rêves en instants inoubliables.','Pour vos célébrations et vos moments précieux.','Chaque détail est pensé pour sublimer vos plus beaux moments.','Créativité, élégance et passion.','Inès Luxea Déco. Créons ensemble des moments d’exception.'];let timers=[],ctx;function stop(){timers.forEach(clearTimeout);timers=[];if(window.speechSynthesis)speechSynthesis.cancel();if(ctx){ctx.close();ctx=null;}document.getElementById('progress').style.width='0%'}function show(i){scenes.forEach((s,j)=>s.classList.toggle('active',i===j));if(window.speechSynthesis){let u=new SpeechSynthesisUtterance(lines[i]);u.lang='fr-FR';u.rate=.88;let voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('fr'));u.voice=voices.find(v=>/female|hortense|amelie|amélie|audrey|julie/i.test(v.name))||voices[0]||null;speechSynthesis.speak(u)}document.getElementById('progress').style.width=((i+1)/6*100)+'%'}function music(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();ctx.resume();const chords=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];for(let i=0;i<60;i++){let t=ctx.currentTime+i*.65;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=chords[Math.floor(i/4)%4][i%3]*(i%4===3?2:1);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.7)}}document.getElementById('play').onclick=()=>{stop();music();show(0);for(let i=1;i<6;i++)timers.push(setTimeout(()=>show(i),i*6500));timers.push(setTimeout(()=>{if(ctx){ctx.close();ctx=null}},39000))};document.getElementById('stop').onclick=stop;</script></html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INÈS LUXEA DÉCO — L'art de célébrer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101d16;
+    color: #faf8f3;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+}
+
+#stage {
+    position: relative;
+    width: min(100vw, 440px, 46dvh);
+    aspect-ratio: 9/16;
+    overflow: hidden;
+    background: #263c30;
+    border: 1px solid #b88b49;
+    box-shadow: 0 0 50px #b88b4933;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 20px 55px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.scene.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.active .photo {
+    animation: cinematic 6s ease-out both;
+}
+
+@keyframes cinematic {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.15); }
+}
+
+.scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 10%,
+        rgba(16,29,22,.15) 35%,
+        rgba(16,29,22,.95) 100%
+    );
+}
+
+.copy {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+}
+
+.active .copy {
+    animation: reveal 1.3s ease both;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(27px, 7vw, 44px);
+    font-weight: 600;
+    line-height: 1.05;
+    margin: 15px 0;
+}
+
+p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+small {
+    color: #dfc497;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.gold {
+    color: #dfc497;
+}
+
+.line {
+    height: 1px;
+    width: 65px;
+    margin: 18px auto;
+    background: #dfc497;
+}
+
+.logo {
+    width: 72%;
+    max-width: 230px;
+    display: block;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+}
+
+.active .logo {
+    animation: logoReveal 2s ease both;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(.75);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.intro, .finale {
+    justify-content: center;
+    background: radial-gradient(
+        ellipse at center,
+        #faf8f3,
+        #e8d9bd
+    );
+    color: #263c30;
+}
+
+.intro::after, .finale::after {
+    display: none;
+}
+
+.intro small, .finale small {
+    color: #91672f;
+}
+
+.intro .gold, .finale .gold {
+    color: #91672f;
+}
+
+.particles {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -15px;
+    border-radius: 50%;
+    background: #dfc497;
+    box-shadow: 0 0 9px #dfc497;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    100% {
+        transform: translateY(-850px);
+        opacity: 0;
+    }
+}
+
+#flash {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    pointer-events: none;
+    background: #fff1cf;
+    opacity: 0;
+}
+
+#flash.go {
+    animation: flash .65s ease-out;
+}
+
+@keyframes flash {
+    0% { opacity: .5; }
+    100% { opacity: 0; }
+}
+
+#progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: #dfc497;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 5px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: 1px solid #b88b49;
+    background: #dfc497;
+    color: #192c22;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+#stage:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<main id="stage">
+
+<section class="scene intro active">
+    <div class="copy">
+        <img class="logo" src="IL%20Logo.png" alt="INÈS LUXEA DÉCO">
+        <small>Bienvenue dans notre univers</small>
+        <h1>L'art de <span class="gold">célébrer.</span></h1>
+        <div class="line"></div>
+        <p>ÉLÉGANCE • CRÉATIVITÉ • PASSION</p>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="hero.png" alt="">
+    <div class="copy">
+        <small>Imaginez l'exceptionnel</small>
+        <h1>Vos rêves.<br><span class="gold">Notre passion.</span></h1>
+        <div class="line"></div>
+        <p>Chaque événement raconte une histoire.</p>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="Image2.png" alt="">
+    <div class="copy">
+        <small>Mariages</small>
+        <h1>Un amour.<br>Une journée.<br><span class="gold">Une éternité.</span></h1>
+        <div class="line"></div>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="anniversaire.png" alt="">
+    <div class="copy">
+        <small>Anniversaires</small>
+        <h1>La vie mérite<br><span class="gold">d'être célébrée !</span></h1>
+        <div class="line"></div>
+        <p>Des souvenirs qui restent.</p>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="bapteme.png" alt="">
+    <div class="copy">
+        <small>Baptêmes & célébrations</small>
+        <h1>Des moments<br><span class="gold">précieux.</span></h1>
+        <div class="line"></div>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="evenement.png" alt="">
+    <div class="copy">
+        <small>Événements privés</small>
+        <h1>Osez voir<br><span class="gold">plus grand.</span></h1>
+        <div class="line"></div>
+        <p>Une expérience unique, pensée pour vous.</p>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="fondatrice.png" alt="">
+    <div class="copy">
+        <small>La fondatrice</small>
+        <h1>Sevie Inès<br><span class="gold">MATONDO</span></h1>
+        <div class="line"></div>
+        <p>Une vision. Une passion. Une signature.</p>
+    </div>
+</section>
+
+<section class="scene">
+    <img class="photo" src="image6.png" alt="">
+    <div class="copy">
+        <small>Notre engagement</small>
+        <h1>Ne rêvez pas seulement.<br><span class="gold">Vivez l'exceptionnel.</span></h1>
+        <div class="line"></div>
+    </div>
+</section>
+
+<section class="scene finale">
+    <div class="copy">
+        <img class="logo" src="IL%20Logo.png" alt="Logo officiel">
+        <small>INÈS LUXEA DÉCO</small>
+        <h1>Créons ensemble<br>des moments<br><span class="gold">d'exception.</span></h1>
+        <div class="line"></div>
+        <p>
+            <a href="https://inesluxeadeco.fr">
+                inesluxeadeco.fr
+            </a>
+            <br>
+            +33 6 66 37 60 58
+        </p>
+        <small>Votre histoire commence ici.</small>
+    </div>
+</section>
+
+<div class="particles" id="particles"></div>
+<div id="flash"></div>
+<div id="progress"></div>
+
+</main>
+
+<nav>
+    <button onclick="startShow()">▶ Lancer / Rejouer</button>
+    <button id="soundButton" onclick="toggleSound()">🔊 Son</button>
+    <button onclick="fullScreen()">⛶ Plein écran</button>
+</nav>
+
+<script>
+
+const scenes = document.querySelectorAll(".scene");
+
+const narration = [
+    "Bienvenue dans l'univers d'Inès Luxéa Déco.",
+    "Vos rêves deviennent notre passion.",
+    "Sublimez votre amour, célébrez votre histoire.",
+    "La vie mérite d'être célébrée !",
+    "Transformons vos moments précieux en souvenirs éternels.",
+    "Osez voir plus grand. Osez l'exceptionnel.",
+    "Sevie Inès Matondo. Une vision, une passion, une signature.",
+    "Ne rêvez pas seulement. Vivez l'exceptionnel.",
+    "Inès Luxéa Déco. Créons ensemble des moments d'exception."
+];
+
+const durations = [
+    5, 5, 5, 5, 5, 5, 6, 5, 7
+];
+
+const totalDuration = durations.reduce((a,b) => a+b, 0);
+
+let current = 0;
+let timers = [];
+let audio;
+let master;
+let music;
+let beatTimer;
+let beat = 0;
+let nextBeat = 0;
+let muted = false;
+let playing = false;
+let noiseBuffer;
+let runId = 0;
+
+const BPM = 120;
+const beatLength = 60 / BPM;
+
+function schedule(fn, delay) {
+    const timer = setTimeout(fn, delay);
+    timers.push(timer);
+}
+
+function createParticles() {
+    const box = document.getElementById("particles");
+
+    for(let i = 0; i < 22; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+
+        const size = 2 + Math.random() * 4;
+
+        p.style.width = size + "px";
+        p.style.height = size + "px";
+        p.style.left = Math.random() * 100 + "%";
+        p.style.animationDuration = 5 + Math.random() * 8 + "s";
+        p.style.animationDelay = -Math.random() * 10 + "s";
+
+        box.appendChild(p);
+    }
+}
+
+createParticles();
+
+function initAudio() {
+
+    if(audio) return;
+
+    audio = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+    )();
+
+    master = audio.createGain();
+    master.gain.value = muted ? 0 : 0.85;
+
+    const compressor = audio.createDynamicsCompressor();
+
+    compressor.threshold.value = -16;
+    compressor.ratio.value = 5;
+
+    master.connect(compressor);
+    compressor.connect(audio.destination);
+
+    music = audio.createGain();
+    music.gain.value = 0.9;
+    music.connect(master);
+
+    noiseBuffer = audio.createBuffer(
+        1,
+        audio.sampleRate,
+        audio.sampleRate
+    );
+
+    const data = noiseBuffer.getChannelData(0);
+
+    for(let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+}
+
+function tone(freq, time, duration, volume, type = "sine") {
+
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.001, time);
+    gain.gain.exponentialRampToValueAtTime(
+        volume, time + 0.015
+    );
+    gain.gain.exponentialRampToValueAtTime(
+        0.001, time + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(music);
+
+    osc.start(time);
+    osc.stop(time + duration + 0.02);
+}
+
+function kick(time) {
+
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.frequency.setValueAtTime(145, time);
+    osc.frequency.exponentialRampToValueAtTime(
+        43, time + 0.14
+    );
+
+    gain.gain.setValueAtTime(0.85, time);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001, time + 0.32
+    );
+
+    osc.connect(gain);
+    gain.connect(music);
+
+    osc.start(time);
+    osc.stop(time + 0.34);
+}
+
+function percussion(time, duration, volume, frequency, type) {
+
+    const source = audio.createBufferSource();
+    source.buffer = noiseBuffer;
+
+    const filter = audio.createBiquadFilter();
+    filter.type = type;
+    filter.frequency.value = frequency;
+
+    const gain = audio.createGain();
+
+    gain.gain.setValueAtTime(volume, time);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001, time + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(music);
+
+    source.start(time);
+    source.stop(time + duration);
+}
+
+const chords = [
+    [220, 261.63, 329.63],
+    [174.61, 220, 261.63],
+    [130.81, 164.81, 196],
+    [196, 246.94, 293.66]
+];
+
+const bass = [
+    55, 43.65, 65.41, 49
+];
+
+const melody = [
+    440, 523.25, 659.25, 587.33,
+    523.25, 440, 392, 523.25
+];
+
+function playBeat(time, n) {
+
+    const bar = Math.floor(n / 4) % 4;
+
+    // Strong four-on-the-floor party kick.
+    kick(time);
+
+    // Offbeat house bass.
+    tone(
+        bass[bar],
+        time + beatLength / 2,
+        0.21,
+        0.30,
+        "triangle"
+    );
+
+    // Dance hi-hats.
+    percussion(
+        time + beatLength / 2,
+        0.11, 0.16, 6500, "highpass"
+    );
+
+    percussion(
+        time + beatLength / 4,
+        0.045, 0.065, 8000, "highpass"
+    );
+
+    // Party claps on beats two and four.
+    if(n % 4 === 1 || n % 4 === 3) {
+        percussion(
+            time,
+            0.15, 0.23, 1800, "bandpass"
+        );
+    }
+
+    // Afro-inspired syncopated percussion.
+    tone(
+        180 + (n % 3) * 55,
+        time + beatLength * 0.75,
+        0.10, 0.14, "sine"
+    );
+
+    // Elegant melodic chord stabs.
+    if(n % 2 === 0) {
+        chords[bar].forEach(f => {
+            tone(
+                f * 2,
+                time + 0.06,
+                0.42, 0.065, "triangle"
+            );
+        });
+    }
+
+    // Uplifting melodic hook.
+    tone(
+        melody[n % melody.length],
+        time + 0.12,
+        0.30, 0.065, "sine"
+    );
+
+    if(n % 8 === 7) {
+        tone(880, time + 0.25, 0.2, 0.08, "triangle");
+    }
+}
+
+function startMusic() {
+
+    clearInterval(beatTimer);
+
+    beat = 0;
+    nextBeat = audio.currentTime + 0.06;
+
+    music.gain.setTargetAtTime(
+        0.9, audio.currentTime, 0.08
+    );
+
+    beatTimer = setInterval(() => {
+
+        while(nextBeat < audio.currentTime + 0.15) {
+
+            playBeat(nextBeat, beat);
+
+            nextBeat += beatLength;
+            beat++;
+        }
+
+    }, 25);
+}
+
+function cinematicImpact() {
+
+    if(!audio || muted) return;
+
+    const t = audio.currentTime;
+
+    tone(65, t, 0.7, 0.45);
+    tone(523.25, t, 0.7, 0.12, "triangle");
+    tone(783.99, t + 0.08, 0.65, 0.09);
+
+    percussion(
+        t, 0.65, 0.18, 3200, "highpass"
+    );
+}
+
+function speak(text) {
+
+    if(!("speechSynthesis" in window) || muted) return;
+
+    speechSynthesis.cancel();
+
+    const voice = new SpeechSynthesisUtterance(text);
+
+    voice.lang = "fr-FR";
+    voice.rate = 0.95;
+    voice.pitch = 1.08;
+    voice.volume = 1;
+
+    const voices = speechSynthesis.getVoices();
+
+    const frenchVoices = voices.filter(
+        v => v.lang.toLowerCase().startsWith("fr")
+    );
+
+    const preferred = frenchVoices.find(
+        v => /amelie|amélie|audrey|hortense|julie|female/i.test(v.name)
+    ) || frenchVoices[0];
+
+    if(preferred) voice.voice = preferred;
+
+    const thisRun = runId;
+
+    voice.onstart = () => {
+        if(thisRun !== runId) return;
+        music.gain.setTargetAtTime(
+            0.36, audio.currentTime, 0.12
+        );
+    };
+
+    voice.onend = voice.onerror = () => {
+        if(thisRun !== runId || !playing) return;
+        music.gain.setTargetAtTime(
+            0.95, audio.currentTime, 0.2
+        );
+    };
+
+    speechSynthesis.speak(voice);
+}
+
+function showScene(index) {
+
+    scenes.forEach((scene, i) => {
+        scene.classList.toggle("active", i === index);
+    });
+
+    const flash = document.getElementById("flash");
+
+    flash.classList.remove("go");
+    void flash.offsetWidth;
+    flash.classList.add("go");
+
+    cinematicImpact();
+
+    schedule(() => {
+        speak(narration[index]);
+    }, 400);
+}
+
+function stopShow() {
+
+    runId++;
+
+    timers.forEach(clearTimeout);
+    timers = [];
+
+    clearInterval(beatTimer);
+
+    playing = false;
+
+    if("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    if(music) {
+        music.gain.setTargetAtTime(
+            0, audio.currentTime, 0.1
+        );
+    }
+}
+
+async function startShow() {
+
+    stopShow();
+
+    initAudio();
+    await audio.resume();
+
+    playing = true;
+    current = 0;
+
+    startMusic();
+
+    const progress = document.getElementById("progress");
+
+    progress.style.transition = "none";
+    progress.style.width = "0%";
+
+    void progress.offsetWidth;
+
+    progress.style.transition =
+        `width ${totalDuration}s linear`;
+
+    progress.style.width = "100%";
+
+    let elapsed = 0;
+
+    scenes.forEach((scene, index) => {
+
+        schedule(() => {
+            current = index;
+            showScene(index);
+        }, elapsed * 1000);
+
+        elapsed += durations[index];
+    });
+
+    schedule(() => {
+
+        playing = false;
+
+        clearInterval(beatTimer);
+
+        music.gain.setTargetAtTime(
+            0, audio.currentTime, 0.65
+        );
+
+        if("speechSynthesis" in window) {
+            speechSynthesis.cancel();
+        }
+
+    }, totalDuration * 1000);
+}
+
+function toggleSound() {
+
+    muted = !muted;
+
+    document.getElementById("soundButton").textContent =
+        muted ? "🔇 Muet" : "🔊 Son";
+
+    if(master) {
+        master.gain.setTargetAtTime(
+            muted ? 0 : 0.85,
+            audio.currentTime,
+            0.1
+        );
+    }
+
+    if(muted && "speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+}
+
+function fullScreen() {
+
+    const stage = document.getElementById("stage");
+
+    if(document.fullscreenElement) {
+        document.exitFullscreen();
+    } else if(stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => {});
+    }
+}
+
+if("speechSynthesis" in window) {
+    speechSynthesis.getVoices();
+}
+
+</script>
+
+</body>
+</html>

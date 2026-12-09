@@ -46,17 +46,22 @@
     /* PAGE INTRODUCTION */
 
     .about-page-hero {
-      position: relative;
-      padding: 110px 24px 95px;
-      text-align: center;
-      background:
-        radial-gradient(
-          ellipse at 50% 0%,
-          rgba(223,196,151,.16),
-          transparent 65%
-        ),
-        var(--ivory);
-    }
+  position: relative;
+  padding: 110px 24px 95px;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(250, 248, 243, 0.78) 0%,
+      rgba(250, 248, 243, 0.35) 45%,
+      transparent 75%
+    ),
+    url('about-waterfall.png')
+    center center / cover no-repeat;
+
+  border-bottom: 1px solid #dfc497;
+}
 
     .about-page-hero .section-eyebrow {
       margin-bottom: 22px;

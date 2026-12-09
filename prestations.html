@@ -421,57 +421,144 @@ footer p {
 
     <div class="divider"></div>
 
-    <div class="service-grid">
+    <div class="luxury-albums">
 
-        <article class="service-card">
-            <img src="Image2.png" alt="Décoration de mariage" loading="lazy">
-
-            <div class="service-content">
-                <h3>Mariages</h3>
-                <p>
-                    Des décors raffinés et personnalisés
-                    pour célébrer votre histoire d'amour.
-                </p>
-            </div>
-        </article>
-
-        <article class="service-card">
-            <img src="anniversaire.png" alt="Décoration anniversaire" loading="lazy">
-
-            <div class="service-content">
-                <h3>Anniversaires</h3>
-                <p>
-                    Des ambiances festives et élégantes
-                    pour célébrer les plus beaux moments de la vie.
-                </p>
-            </div>
-        </article>
-
-        <article class="service-card">
-            <img src="bapteme.png" alt="Décoration baptême" loading="lazy">
-
-            <div class="service-content">
-                <h3>Baptêmes</h3>
-                <p>
-                    Des univers délicats et harmonieux
-                    pour accompagner vos moments précieux.
-                </p>
-            </div>
-        </article>
-
-        <article class="service-card">
-            <img src="evenement.png" alt="Décoration événement privé" loading="lazy">
-
-            <div class="service-content">
-                <h3>Événements privés</h3>
-                <p>
-                    Des créations sur mesure pour donner
-                    vie à vos envies et surprendre vos invités.
-                </p>
-            </div>
-        </article>
-
+  <button class="album-card album-wedding"
+          onclick="openAlbum('mariage')">
+    <img src="Image2.png"
+         alt="Décoration de mariage"
+         loading="lazy">
+    <div class="album-caption">
+      <span>01 — L'amour</span>
+      <h3>Mariages</h3>
+      <small>Découvrir l'album →</small>
     </div>
+  </button>
+
+  <button class="album-card album-birthday"
+          onclick="openAlbum('anniversaire')">
+    <img src="anniversaire.png"
+         alt="Décoration anniversaire"
+         loading="lazy">
+    <div class="album-caption">
+      <span>02 — La joie</span>
+      <h3>Anniversaires</h3>
+      <small>Découvrir l'album →</small>
+    </div>
+  </button>
+
+  <button class="album-card album-baptism"
+          onclick="openAlbum('bapteme')">
+    <img src="bapteme.png"
+         alt="Décoration baptême"
+         loading="lazy">
+    <div class="album-caption">
+      <span>03 — La douceur</span>
+      <h3>Baptêmes</h3>
+      <small>Découvrir l'album →</small>
+    </div>
+  </button>
+
+  <button class="album-card album-events"
+          onclick="openAlbum('evenement')">
+    <img src="evenement.png"
+         alt="Événements privés"
+         loading="lazy">
+    <div class="album-caption">
+      <span>04 — L'exception</span>
+      <h3>Événements privés</h3>
+      <small>Découvrir l'album →</small>
+    </div>
+  </button>
+
+</div>
+
+<dialog id="albumDialog" class="album-dialog">
+
+  <button class="album-close"
+          aria-label="Fermer l'album"
+          onclick="document.getElementById('albumDialog').close()">
+    ×
+  </button>
+
+  <h2 id="albumTitle"></h2>
+
+  <p>Notre univers en images</p>
+
+  <div id="albumGallery"></div>
+
+  <p class="album-note">
+    Images d'inspiration — nos réalisations
+    seront ajoutées prochainement.
+  </p>
+
+</dialog>
+
+<script>
+const luxuryAlbumData = {
+
+  mariage: {
+    title: "Mariages",
+    photos: ["Image2.png", "hero.png"]
+  },
+
+  anniversaire: {
+    title: "Anniversaires",
+    photos: ["anniversaire.png"]
+  },
+
+  bapteme: {
+    title: "Baptêmes",
+    photos: ["bapteme.png"]
+  },
+
+  evenement: {
+    title: "Événements privés",
+    photos: ["evenement.png"]
+  }
+
+};
+
+function openAlbum(category) {
+
+  const album = luxuryAlbumData[category];
+
+  document.getElementById("albumTitle")
+    .textContent = album.title;
+
+  const gallery =
+    document.getElementById("albumGallery");
+
+  gallery.replaceChildren();
+
+  album.photos.forEach(photo => {
+
+    const media = document.createElement(
+      /\.(mp4|webm)$/i.test(photo)
+        ? "video"
+        : "img"
+    );
+
+    media.src = photo;
+
+    if (media.tagName === "VIDEO") {
+      media.controls = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = album.title;
+      media.loading = "lazy";
+    }
+
+    gallery.appendChild(media);
+
+  });
+
+  document.getElementById("albumDialog")
+    .showModal();
+
+}
+        </script>
 
 </section>
 
